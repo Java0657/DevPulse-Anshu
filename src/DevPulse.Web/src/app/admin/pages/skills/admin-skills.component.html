@@ -1,0 +1,41 @@
+<div class="page">
+  <h1>Manage Skills</h1>
+  <p class="sub">Update portfolio skills shown on public site</p>
+
+  <div class="grid-2">
+    <section class="panel">
+      <h2>{{ editingId ? 'Edit Skill' : 'Add Skill' }}</h2>
+      <form (ngSubmit)="save()">
+        <label>Name<input [(ngModel)]="form.name" name="name" required /></label>
+        <label>Category
+          <select [(ngModel)]="form.category" name="category">
+            <option>Backend</option><option>Frontend</option><option>Database</option><option>Tools</option>
+          </select>
+        </label>
+        <label>Proficiency (0-100)<input type="number" [(ngModel)]="form.proficiencyLevel" name="level" min="0" max="100" /></label>
+        <label>Display Order<input type="number" [(ngModel)]="form.displayOrder" name="order" /></label>
+        <button class="primary" type="submit">Save</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>All Skills</h2>
+      <table>
+        <thead><tr><th>Name</th><th>Category</th><th>Level</th><th></th></tr></thead>
+        <tbody>
+          @for (item of items(); track item.id) {
+            <tr>
+              <td>{{ item.name }}</td>
+              <td>{{ item.category }}</td>
+              <td>{{ item.proficiencyLevel }}%</td>
+              <td class="actions">
+                <button type="button" (click)="edit(item)">Edit</button>
+                <button class="danger" type="button" (click)="remove(item.id)">Delete</button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </section>
+  </div>
+</div>

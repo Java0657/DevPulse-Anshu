@@ -1,0 +1,68 @@
+<section id="contact" class="section">
+  <div class="container">
+    <app-section-heading
+      eyebrow="Contact"
+      title="Let's connect"
+      subtitle="Send a message via the DevPulse Contact API — rate-limited and validated on the backend."
+    />
+
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h3>Get in touch</h3>
+        <p>Open to full-time roles, freelance projects, and collaboration opportunities.</p>
+
+        <ul>
+          <li>
+            <span>Email</span>
+            <a [href]="'mailto:' + profile.email">{{ profile.email }}</a>
+          </li>
+          <li>
+            <span>Location</span>
+            <strong>{{ profile.location }}</strong>
+          </li>
+          <li>
+            <span>GitHub</span>
+            <a [href]="profile.github" target="_blank" rel="noopener">{{ profile.github }}</a>
+          </li>
+          <li>
+            <span>LinkedIn</span>
+            <a [href]="profile.linkedin" target="_blank" rel="noopener">{{ profile.linkedin }}</a>
+          </li>
+        </ul>
+      </div>
+
+      <form class="contact-form" (ngSubmit)="submit()" #contactForm="ngForm">
+        <div class="field">
+          <label for="name">Name</label>
+          <input id="name" name="name" [(ngModel)]="form.name" required maxlength="100" />
+        </div>
+
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" [(ngModel)]="form.email" required maxlength="100" />
+        </div>
+
+        <div class="field">
+          <label for="subject">Subject</label>
+          <input id="subject" name="subject" [(ngModel)]="form.subject" required maxlength="200" />
+        </div>
+
+        <div class="field">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="5" [(ngModel)]="form.message" required maxlength="2000"></textarea>
+        </div>
+
+        @if (success()) {
+          <p class="alert alert--success">{{ success() }}</p>
+        }
+        @if (error()) {
+          <p class="alert alert--error">{{ error() }}</p>
+        }
+
+        <button class="btn btn--primary" type="submit" [disabled]="contactForm.invalid || submitting()">
+          {{ submitting() ? 'Sending...' : 'Send Message' }}
+        </button>
+      </form>
+    </div>
+  </div>
+</section>

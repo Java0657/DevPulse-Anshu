@@ -1,0 +1,34 @@
+<div class="page">
+  <header class="head-row">
+    <div>
+      <h1>Contact Inbox</h1>
+      <p class="sub">Messages from portfolio contact form + SignalR alerts</p>
+    </div>
+    <button type="button" (click)="toggleUnread()">
+      {{ unreadOnly() ? 'Show All' : 'Unread Only' }}
+    </button>
+  </header>
+
+  <div class="messages">
+    @for (msg of messages(); track msg.id) {
+      <article class="message" [class.unread]="!msg.isRead">
+        <div class="message__head">
+          <div>
+            <h3>{{ msg.subject }}</h3>
+            <p>{{ msg.name }} · {{ msg.email }}</p>
+          </div>
+          <span>{{ msg.createdAt | date:'medium' }}</span>
+        </div>
+        <p class="body">{{ msg.message }}</p>
+        <div class="actions">
+          @if (!msg.isRead) {
+            <button type="button" (click)="markRead(msg.id)">Mark Read</button>
+          }
+          <button class="danger" type="button" (click)="remove(msg.id)">Delete</button>
+        </div>
+      </article>
+    } @empty {
+      <p class="sub">No messages found.</p>
+    }
+  </div>
+</div>

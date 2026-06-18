@@ -1,0 +1,31 @@
+<section id="home" class="hero section">
+  <div class="container hero__grid">
+    <div class="hero__content">
+      <p class="hero__greeting">Hello, I'm</p>
+      <h1 class="hero__name">{{ profile.name }}</h1>
+      <h2 class="hero__title">{{ profile.title }}</h2>
+      <p class="hero__tagline">{{ profile.tagline }}</p>
+
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="#projects">View Projects</a>
+        <a class="btn btn--ghost" href="#contact">Contact Me</a>
+      </div>
+
+      <div class="hero__meta">
+        <span>{{ profile.location }}</span>
+        <span class="dot"></span>
+        <a [href]="'mailto:' + profile.email">{{ profile.email }}</a>
+      </div>
+    </div>
+
+    <div class="hero__card">
+      <div class="code-block">
+        <div class="code-block__header">
+          <span></span><span></span><span></span>
+          <p>Developer.cs</p>
+        </div>
+        <pre><code>{{ codeSnippet }}</code></pre>
+      </div>
+    </div>
+  </div>
+</section>

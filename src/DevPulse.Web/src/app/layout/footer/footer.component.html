@@ -1,0 +1,10 @@
+<footer class="footer">
+  <div class="container footer__inner">
+    <p>&copy; {{ year }} {{ profile.name }}. Built with Angular &amp; ASP.NET Core.</p>
+    <div class="footer__links">
+      <a [href]="profile.github" target="_blank" rel="noopener">GitHub</a>
+      <a [href]="profile.linkedin" target="_blank" rel="noopener">LinkedIn</a>
+      <a [href]="'mailto:' + profile.email">{{ profile.email }}</a>
+    </div>
+  </div>
+</footer>

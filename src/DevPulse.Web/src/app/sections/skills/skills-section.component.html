@@ -1,0 +1,61 @@
+<section id="skills" class="section">
+  <div class="container">
+    <app-section-heading
+      eyebrow="Skills"
+      title="Technical stack from my resume"
+      subtitle="Live data from DevPulse API — grouped by Backend, Frontend, Database, and Tools."
+    />
+
+    @if (loading()) {
+      <p class="state">Loading skills...</p>
+    } @else if (error()) {
+      <p class="state state--error">{{ error() }}</p>
+    } @else {
+      <div class="skills-layout">
+        <div class="chart-panel">
+          <div #chartContainer class="chart"></div>
+        </div>
+
+        <div class="skills-panel">
+          <div class="filters">
+            <button
+              type="button"
+              class="filter"
+              [class.active]="activeCategory === 'All'"
+              (click)="filterCategory('All')"
+            >All</button>
+            @for (cat of categories; track cat) {
+              <button
+                type="button"
+                class="filter"
+                [class.active]="activeCategory === cat"
+                (click)="filterCategory(cat)"
+              >{{ cat }}</button>
+            }
+          </div>
+
+          @for (cat of categories; track cat) {
+            @if (skillsByCategory(cat).length) {
+              <div class="skill-group">
+                <h3>{{ cat }}</h3>
+                <div class="skill-list">
+                  @for (skill of skillsByCategory(cat); track skill.id) {
+                    <div class="skill-item">
+                      <div class="skill-item__head">
+                        <span>{{ skill.name }}</span>
+                        <span>{{ skill.proficiencyLevel }}%</span>
+                      </div>
+                      <div class="skill-item__bar">
+                        <span [style.width.%]="skill.proficiencyLevel"></span>
+                      </div>
+                    </div>
+                  }
+                </div>
+              </div>
+            }
+          }
+        </div>
+      </div>
+    }
+  </div>
+</section>

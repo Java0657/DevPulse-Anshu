@@ -1,0 +1,48 @@
+<div class="page">
+  <h1>Manage Projects</h1>
+  <p class="sub">EF Core CRUD via REST API</p>
+
+  <div class="grid-2">
+    <section class="panel">
+      <h2>{{ editingId ? 'Edit Project' : 'Add Project' }}</h2>
+      <form (ngSubmit)="save()">
+        <label>Title<input [(ngModel)]="form.title" name="title" required /></label>
+        <label>Description<textarea [(ngModel)]="form.description" name="description" required></textarea></label>
+        <label>Technologies<input [(ngModel)]="form.technologies" name="technologies" required /></label>
+        <label>Category<input [(ngModel)]="form.category" name="category" /></label>
+        <div class="row-2">
+          <label>GitHub URL<input [(ngModel)]="form.gitHubUrl" name="gitHubUrl" /></label>
+          <label>Live URL<input [(ngModel)]="form.liveUrl" name="liveUrl" /></label>
+        </div>
+        <label>Display Order<input type="number" [(ngModel)]="form.displayOrder" name="displayOrder" /></label>
+        <label class="check"><input type="checkbox" [(ngModel)]="form.isFeatured" name="isFeatured" /> Featured</label>
+        <label class="check"><input type="checkbox" [(ngModel)]="form.isPublished" name="isPublished" /> Published</label>
+        <div class="actions">
+          <button class="primary" type="submit">Save</button>
+          @if (editingId) { <button type="button" (click)="reset()">Cancel</button> }
+        </div>
+        @if (message()) { <p class="msg">{{ message() }}</p> }
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>All Projects</h2>
+      <table>
+        <thead><tr><th>Title</th><th>Category</th><th>Views</th><th></th></tr></thead>
+        <tbody>
+          @for (item of items(); track item.id) {
+            <tr>
+              <td>{{ item.title }}</td>
+              <td>{{ item.category }}</td>
+              <td>{{ item.viewCount }}</td>
+              <td class="actions">
+                <button type="button" (click)="edit(item)">Edit</button>
+                <button class="danger" type="button" (click)="remove(item.id)">Delete</button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </section>
+  </div>
+</div>

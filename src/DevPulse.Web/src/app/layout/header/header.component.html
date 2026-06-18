@@ -1,0 +1,30 @@
+<header class="header" [class.scrolled]="scrolled()">
+  <div class="container header__inner">
+    <a class="logo" href="#home" (click)="closeMenu()">
+      <span class="logo__mark">&lt;/&gt;</span>
+      {{ profile.name }}
+    </a>
+
+    <button
+      class="menu-btn"
+      type="button"
+      [attr.aria-expanded]="menuOpen()"
+      aria-label="Toggle navigation"
+      (click)="toggleMenu()"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav class="nav" [class.open]="menuOpen()">
+      @for (link of navLinks; track link.fragment) {
+        <a class="nav__link" [href]="'#' + link.fragment" (click)="closeMenu()">
+          {{ link.label }}
+        </a>
+      }
+      <app-live-visitor-badge />
+      <a class="nav__link nav__admin" routerLink="/admin/login">Admin</a>
+    </nav>
+  </div>
+</header>

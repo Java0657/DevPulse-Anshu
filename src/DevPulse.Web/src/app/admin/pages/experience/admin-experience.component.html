@@ -1,0 +1,38 @@
+<div class="page">
+  <h1>Manage Experience</h1>
+  <p class="sub">Work history timeline content</p>
+
+  <div class="grid-2">
+    <section class="panel">
+      <h2>{{ editingId ? 'Edit Entry' : 'Add Entry' }}</h2>
+      <form (ngSubmit)="save()">
+        <label>Company<input [(ngModel)]="form.company" name="company" required /></label>
+        <label>Role<input [(ngModel)]="form.role" name="role" required /></label>
+        <label>Description<textarea [(ngModel)]="form.description" name="description" required></textarea></label>
+        <label>Start Date<input type="date" [(ngModel)]="form.startDate" name="startDate" required /></label>
+        <label>End Date<input type="date" [(ngModel)]="form.endDate" name="endDate" [disabled]="form.isCurrent" /></label>
+        <label class="check"><input type="checkbox" [(ngModel)]="form.isCurrent" name="isCurrent" /> Current role</label>
+        <button class="primary" type="submit">Save</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>All Experience</h2>
+      <table>
+        <thead><tr><th>Role</th><th>Company</th><th></th></tr></thead>
+        <tbody>
+          @for (item of items(); track item.id) {
+            <tr>
+              <td>{{ item.role }}</td>
+              <td>{{ item.company }}</td>
+              <td class="actions">
+                <button type="button" (click)="edit(item)">Edit</button>
+                <button class="danger" type="button" (click)="remove(item.id)">Delete</button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </section>
+  </div>
+</div>

@@ -1,0 +1,18 @@
+<section id="about" class="section">
+  <div class="container">
+    <app-section-heading
+      eyebrow="About Me"
+      title="Developer focused on clean backend architecture"
+      [subtitle]="profile.about"
+    />
+
+    <div class="about-grid">
+      @for (item of highlights; track item.label) {
+        <article class="about-card">
+          <h3>{{ item.label }}</h3>
+          <p>{{ item.value }}</p>
+        </article>
+      }
+    </div>
+  </div>
+</section>

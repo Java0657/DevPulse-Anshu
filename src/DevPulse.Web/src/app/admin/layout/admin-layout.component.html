@@ -1,0 +1,27 @@
+<div class="admin-shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <span>&lt;/&gt;</span>
+      DevPulse Admin
+    </div>
+    <nav>
+      @for (item of nav; track item.path) {
+        <a [routerLink]="item.path" routerLinkActive="active">{{ item.label }}</a>
+      }
+    </nav>
+    <div class="sidebar__footer">
+      <p>{{ username }}</p>
+      <button type="button" (click)="logout()">Logout</button>
+      <a href="/" target="_blank">View Site</a>
+    </div>
+  </aside>
+
+  <div class="main">
+    @if (latestContact(); as msg) {
+      <div class="toast">
+        New message from <strong>{{ msg.name }}</strong>: {{ msg.subject }}
+      </div>
+    }
+    <router-outlet />
+  </div>
+</div>

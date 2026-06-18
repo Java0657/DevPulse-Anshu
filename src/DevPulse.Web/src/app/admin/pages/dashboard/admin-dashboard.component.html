@@ -1,0 +1,33 @@
+<div class="page">
+  <header class="page-head">
+    <div>
+      <h1>Analytics Dashboard</h1>
+      <p>ADO.NET stored procedures + SignalR live stats</p>
+    </div>
+    <div class="live-pill">
+      <span class="dot"></span>
+      {{ liveVisitors() }} live now
+    </div>
+  </header>
+
+  @if (loading()) {
+    <p class="muted">Loading dashboard...</p>
+  } @else {
+    @if (stats(); as s) {
+      <div class="stats-grid">
+        <article class="stat"><span>Projects</span><strong>{{ s.totalProjects }}</strong></article>
+        <article class="stat"><span>Skills</span><strong>{{ s.totalSkills }}</strong></article>
+        <article class="stat"><span>Experiences</span><strong>{{ s.totalExperiences }}</strong></article>
+        <article class="stat"><span>Total Visits</span><strong>{{ s.totalSiteVisits }}</strong></article>
+        <article class="stat"><span>Project Views</span><strong>{{ s.totalProjectViews }}</strong></article>
+        <article class="stat warn"><span>Unread Messages</span><strong>{{ s.unreadContactMessages }}</strong></article>
+      </div>
+    }
+  }
+
+  <div class="charts-grid">
+    <section class="panel"><h2>Visitor Trend (14 days)</h2><div #visitsChart></div></section>
+    <section class="panel"><h2>Skills by Category</h2><div #skillsChart></div></section>
+    <section class="panel wide"><h2>Top Projects by Views</h2><div #projectsChart></div></section>
+  </div>
+</div>

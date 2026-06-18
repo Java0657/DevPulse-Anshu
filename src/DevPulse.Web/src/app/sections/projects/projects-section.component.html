@@ -1,0 +1,57 @@
+<section id="projects" class="section">
+  <div class="container">
+    <app-section-heading
+      eyebrow="Projects"
+      title="Featured work & portfolio builds"
+      subtitle="Projects loaded from ASP.NET Core Web API with EF Core and SQL Server."
+    />
+
+    @if (loading()) {
+      <p class="state">Loading projects...</p>
+    } @else if (error()) {
+      <p class="state state--error">{{ error() }}</p>
+    } @else {
+      <div class="filters">
+        @for (cat of categories; track cat) {
+          <button
+            type="button"
+            class="filter"
+            [class.active]="activeFilter === cat"
+            (click)="activeFilter = cat"
+          >{{ cat }}</button>
+        }
+      </div>
+
+      <div class="projects-grid">
+        @for (project of filteredProjects; track project.id) {
+          <article class="project-card" [class.featured]="project.isFeatured">
+            @if (project.isFeatured) {
+              <span class="badge">Featured</span>
+            }
+            <p class="project-card__category">{{ project.category }}</p>
+            <h3>{{ project.title }}</h3>
+            <p class="project-card__desc">{{ project.description }}</p>
+
+            <div class="tags">
+              @for (tech of techList(project.technologies); track tech) {
+                <span class="tag">{{ tech }}</span>
+              }
+            </div>
+
+            <div class="project-card__footer">
+              <span>{{ project.viewCount }} views</span>
+              <div class="links">
+                @if (project.gitHubUrl) {
+                  <a [href]="project.gitHubUrl" target="_blank" rel="noopener">GitHub</a>
+                }
+                @if (project.liveUrl) {
+                  <a [href]="project.liveUrl" target="_blank" rel="noopener">Live Demo</a>
+                }
+              </div>
+            </div>
+          </article>
+        }
+      </div>
+    }
+  </div>
+</section>
